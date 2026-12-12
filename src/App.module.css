@@ -1,10 +1,5 @@
-/* Pages overlap during the cross-dissolve; the outgoing one (opaque, with its
-   own section backgrounds) stays underneath so the page background never shows
-   through between routes. */
 .page {
-  position: relative;
   min-height: 100vh;
-  transform-origin: 50% 0;
 }
 
 /* Reveal-on-scroll footer: the content sits above the fixed footer with its own

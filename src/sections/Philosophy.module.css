@@ -1,3 +1,5 @@
+/* Editorial layout: the same side margin as the homepage, a 12-column grid, large type and few photos */
+
 /* Hero */
 .hero {
   position: relative;
@@ -31,19 +33,19 @@
 
 .heroContent {
   position: relative;
-  padding: 0 5% 3.5rem;
+  padding: 0 var(--page-margin) 3.5rem;
   color: var(--color-text-light);
 }
 
-.heroKicker {
+.kicker {
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--text-label);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   margin-bottom: 1.25rem;
 }
 
-.heroTitle {
+.title {
   font-family: var(--font-heading);
   font-weight: 500;
   font-size: clamp(3.4rem, 6.7vw, 6rem);
@@ -52,78 +54,90 @@
   max-width: 10ch;
 }
 
-/* Body */
-.body {
+/* About CHI */
+.about {
   background: var(--color-bg);
-  padding: 7rem 2.5rem 7.5rem;
+  padding-bottom: 11rem;
+}
+
+.opening,
+.craft {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+}
+
+.opening {
+  align-items: start;
+  padding: 9rem var(--page-margin);
+}
+
+/* The negative top margins trim the space above the capitals,
+   so the small and the large text start on the same line. */
+.lead {
+  grid-column: 1 / 4;
+  margin-top: -0.272em;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: var(--text-lead);
+  line-height: 1.3;
+  color: var(--color-brand-ink);
+  text-wrap: balance;
+}
+
+/* Key sentences, set large */
+.approach {
+  grid-column: 4 / 13;
+  margin-top: -0.168em;
+}
+
+.statement {
+  padding: 11rem var(--page-margin);
+  max-width: 105rem;
+}
+
+.approach,
+.statement {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(min(2.2rem, 10.2vw), 5.6vw, 5.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.craft {
+  align-items: center;
+  padding: 0 var(--page-margin);
+}
+
+.craftImg {
+  grid-column: 1 / 6;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+}
+
+.craftText {
+  grid-column: 7 / 13;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.intro {
+  gap: 1.75rem;
   font-family: var(--font-body);
-  font-weight: 300;
-  font-size: clamp(1.05rem, 1.6vw, 1.375rem);
-  line-height: 1.5;
-  color: #6E5238;
-  max-width: 40ch;
-  margin-bottom: 1.75rem;
-}
-
-.lead {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: clamp(1.75rem, 3.8vw, 2.8rem);
-  line-height: 1.2;
-  letter-spacing: -0.005em;
+  font-size: var(--text-lead);
+  line-height: 1.45;
   color: var(--color-text);
-  max-width: 20ch;
+  text-wrap: pretty;
 }
 
-.para {
-  font-family: var(--font-body);
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-  line-height: 1.8;
-  color: #6E5238;
-  max-width: 60ch;
-}
-
-.imageBreak {
+/* Full-bleed pause between the two halves of the page */
+.wideImg {
   width: 100%;
-  max-width: 1100px;
-  margin: 5rem 0;
-  aspect-ratio: 16 / 7;
-  overflow: hidden;
-  border-radius: 2px;
-}
-
-.imageBreakLast {
-  margin-bottom: 0;
-}
-
-.breakImg {
-  width: 100%;
-  height: 100%;
+  height: clamp(420px, 80vh, 60vw);
+  margin-top: 11rem;
   object-fit: cover;
-  object-position: center;
-}
-
-/* Promise */
-.promise {
-  background: var(--color-brand);
-  color: var(--color-text-light);
-  padding: 10rem 5%;
-}
-
-.promiseText {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: clamp(2rem, 4.4vw, 4rem);
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  max-width: 22ch;
+  object-position: center 65%;
 }
 
 /* Tiles */
@@ -164,8 +178,8 @@
 
 .tileContent {
   position: absolute;
-  left: 5%;
-  right: 5%;
+  left: var(--page-margin);
+  right: var(--page-margin);
   bottom: 3rem;
   display: flex;
   align-items: flex-end;
@@ -181,7 +195,7 @@
 
 .tileEyebrow {
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: var(--text-label);
   letter-spacing: 0.24em;
   text-transform: uppercase;
 }
@@ -189,7 +203,7 @@
 .tileLabel {
   font-family: var(--font-heading);
   font-weight: 500;
-  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  font-size: var(--text-subhead);
   line-height: 1.1;
 }
 
@@ -199,24 +213,57 @@
   }
 
   .heroContent {
-    padding: 0 1rem 2.25rem;
+    padding-bottom: 2.25rem;
   }
 
-  .body {
-    padding: 4.5rem 1rem 5.5rem;
+  .title {
+    font-size: min(13.2vw, 3.4rem); /* the longest word has to fit between the margins */
   }
 
-  .imageBreak {
-    margin: 3.5rem 0;
-    aspect-ratio: 4 / 3;
+  .about {
+    padding-bottom: 6rem;
   }
 
-  .imageBreakLast {
-    margin-bottom: 0;
+  /* Eleven desktop-size gaps would be wider than a small phone */
+  .opening,
+  .craft {
+    column-gap: 0.5rem;
   }
 
-  .promise {
-    padding: 5.5rem 1rem;
+  .opening {
+    padding-block: 4.5rem;
+    row-gap: 3rem;
+  }
+
+  .approach {
+    grid-column: 1 / -1;
+  }
+
+  .lead {
+    grid-column: 1 / 12;
+  }
+
+  .statement {
+    padding-block: 6rem;
+  }
+
+  .craft {
+    row-gap: 2rem;
+  }
+
+  .craftImg {
+    grid-column: 1 / 11;
+  }
+
+  .craftText {
+    grid-column: 1 / -1;
+  }
+
+  .wideImg {
+    height: auto;
+    aspect-ratio: 1;
+    margin-top: 6rem;
+    object-position: 38% center;
   }
 
   .tile {
@@ -225,8 +272,6 @@
   }
 
   .tileContent {
-    left: 1rem;
-    right: 1rem;
     bottom: 1.75rem;
   }
 

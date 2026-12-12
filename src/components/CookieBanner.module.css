@@ -54,7 +54,7 @@
 }
 
 .accept {
-  background: var(--color-brand);
+  background: var(--color-brand-ink);
   color: var(--color-text-light);
 }
 

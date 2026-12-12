@@ -4,6 +4,7 @@ import { EnvelopeSimple, InstagramLogo } from '@phosphor-icons/react'
 import styles from './Footer.module.css'
 import { useLanguage } from '../context/LanguageContext'
 import { legal, LEGAL_PAGES } from '../i18n/legal'
+import { LOCATIONS } from '../data/locations'
 
 const FOOTER_LINKS = [
   { key: 'home', to: '/' },
@@ -51,22 +52,14 @@ export default function Footer() {
           <p className={styles.contactLabel}>{t.footer.visitTitle}</p>
 
           <div className={styles.locGrid}>
-            <div className={styles.footerLoc}>
-              <p className={styles.footerLocName}>Zagreb</p>
-              <p>{t.footer.hoursZagreb}</p>
-            </div>
-
-            <div className={styles.footerLoc}>
-              <p className={styles.footerLocName}>Trogir</p>
-              <p>
-                {t.footer.hoursTrogir.split('\n').map((line, i, arr) => (
-                  <span key={i}>
-                    {line}
-                    {i < arr.length - 1 && <br />}
-                  </span>
+            {LOCATIONS.map((loc) => (
+              <div key={loc.name} className={styles.footerLoc}>
+                <p className={styles.footerLocName}>{loc.name}</p>
+                {loc.addressLines.map((line) => (
+                  <p key={line}>{line}</p>
                 ))}
-              </p>
-            </div>
+              </div>
+            ))}
           </div>
 
           <div className={styles.footerContact}>

@@ -2,6 +2,7 @@
   position: relative;
   width: 100%;
   height: 60vh;
+  min-height: 300px; /* room for the logo on a phone held sideways */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -31,6 +32,7 @@
 
 .logoLink {
   position: relative;
+  top: 1.25rem; /* a little below centre, clear of the menu */
   z-index: 10;
   display: block;
   text-decoration: none;
@@ -46,7 +48,7 @@
    centred; hidden until the logo is hovered (or focused). */
 .cta {
   position: absolute;
-  top: calc(100% + var(--space-lg));
+  top: calc(100% + var(--space-md));
   left: 50%;
   white-space: nowrap;
   display: inline-flex;
@@ -102,11 +104,24 @@
 .logo {
   width: clamp(260px, 18vw, 320px);
   height: auto;
-  color: #fff;
+  color: var(--color-text-light); /* same white as the Shop button in the nav */
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (max-width: 640px) {
+/* Together with the carousel (38svh, MenuMarquee.module.css) fills a phone screen exactly.
+   svh = the height with the browser bars showing, so nothing jumps when they hide. */
+@media (max-width: 768px) {
+  .hero {
+    height: 62svh;
+  }
+
+  .logoLink {
+    top: 0; /* the menu is only in the corners here, so the logo can sit dead centre */
+  }
+}
+
+/* Phones, also held sideways */
+@media (max-width: 640px), (max-height: 480px) {
   .logo {
     width: 160px;
   }
@@ -115,5 +130,12 @@
     font-size: 1.3rem;
     bottom: 2rem;
     right: 1.5rem;
+  }
+}
+
+/* Upright phones have room for a bigger logo */
+@media (max-width: 640px) and (min-height: 481px) {
+  .logo {
+    width: 195px;
   }
 }

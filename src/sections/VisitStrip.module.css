@@ -1,0 +1,101 @@
+.strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(2 * var(--page-margin)); /* same columns as Wholesale above */
+  align-items: start;
+  padding: var(--space-3xl) var(--page-margin);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin-bottom: var(--space-lg);
+  max-width: 14ch;
+}
+
+.allLink {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-brand);
+  transition: color 0.2s ease;
+}
+
+.allLink::after {
+  content: ' →';
+}
+
+.allLink:hover {
+  color: var(--color-brand-ink);
+}
+
+.locations {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* side by side, stacked when narrow */
+  gap: var(--space-xl);
+}
+
+.location {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-sand);
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-ink);
+  transition: opacity 0.2s ease;
+}
+
+.mapLink:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 900px) {
+  .strip {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    padding-block: var(--space-2xl);
+  }
+}

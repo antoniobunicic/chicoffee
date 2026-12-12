@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import styles from './Hero.module.css'
-import heroImg from '../assets/images/coffee-beans.jpg'
+import heroImg from '../assets/images/coffee-beans.webp'
 import LogoAnimated from '../components/LogoAnimated'
 import { useLanguage } from '../context/LanguageContext'
 

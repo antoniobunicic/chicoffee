@@ -1,21 +1,19 @@
 .section {
-  background: var(--color-bg);
-  padding: var(--space-lg) 0 0;
+  background: var(--color-beige); /* one surface with About below */
   overflow: hidden;
 }
 
 .track {
   display: flex;
   width: max-content;
-  animation: scroll 45s linear infinite;
+  animation: scroll 33s linear infinite;
   will-change: transform;
 }
 
 .img {
-  height: 400px;
+  height: max(400px, 21vw); /* grows on ultrawide screens so one set always fills the width */
   width: auto;
   aspect-ratio: 3 / 4;
-  margin-right: var(--space-lg);
   object-fit: cover;
   display: block;
   flex-shrink: 0;
@@ -37,12 +35,7 @@
 }
 
 @media (max-width: 768px) {
-  .section {
-    padding: var(--space-md) 0 0;
-  }
-
   .img {
-    height: 260px;
-    margin-right: var(--space-md);
+    height: 38svh; /* the rest of the screen under the hero (62svh) */
   }
 }

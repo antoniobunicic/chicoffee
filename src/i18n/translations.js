@@ -3,7 +3,7 @@ export const translations = {
     nav: {
       home: 'Home',
       philosophy: 'Filozofija',
-      nar: 'NAR Store',
+      nar: 'NAR',
       kontakt: 'Lokacije',
       shop: 'Shop',
       openMenu: 'Otvori meni',
@@ -13,7 +13,6 @@ export const translations = {
       shopCta: 'Istraži trenutnu rotaciju',
     },
     wholesale: {
-      eyebrow: 'Wholesale',
       heading: 'Surađujmo!',
       paragraphs: [
         'Ako ste specialty coffee shop u potrazi za izvrsnim kavama ili restoran koji želi podići iskustvo kave za svoje goste — javite nam se, možemo pomoći.',
@@ -37,49 +36,78 @@ export const translations = {
       kicker: 'Naša filozofija',
       title: 'Filozofija',
       motto: 'Bez kompromisa.',
+      aboutTitle: 'O CHI',
       lead: 'CHI je moderna coffee kompanija rođena u Hrvatskoj.',
       paragraphs: [
         'Naš pristup temelji se na filozofiji bez kompromisa.',
-        'Cijenimo zrno, uzgajivača i sam zanat pripreme kave kao nešto istinski važno — odraz pažnje, povezanosti i vremena uloženog u svaki korak procesa.',
+        'Cijenimo zrno, uzgajivača i sam zanat pripreme kave kao nešto istinski važno, odraz pažnje, povezanosti i vremena uloženog u svaki korak procesa.',
         'Od podrijetla zrna, preko prženja, do same šalice, poštujemo svaku kariku tog lanca.',
       ],
-      closing: 'Naš cilj je jednostavan — svaki put isporučiti kavu najviše kvalitete, uz potpunu transparentnost i odgovoran pristup.',
+      closing: 'Naš cilj je jednostavan: svaki put isporučiti kavu najviše kvalitete, uz potpunu transparentnost i odgovoran pristup.',
+    },
+    moods: {
+      shopCta: 'Pogledaj kave',
+      title: 'CHI Moods: Classic, Funky i Distinct',
+      intro: [
+        'Tri raspoloženja kave, naš način da pokažemo kako osjećamo, doživljavamo i dijelimo svoju kavu.',
+        'To je oda pokretu i kulturi trećeg vala kave.',
+        'Sve naše kave nabavljamo transparentno i etično, uvijek najviše kvalitete, pržene s pažnjom i preciznošću, uz individualan pristup svakom pojedinom lotu.',
+      ],
+      closing: 'Bez hijerarhije.\nSamo tvoje trenutno raspoloženje.',
+      items: {
+        classic: {
+          name: 'Classic',
+          paragraphs: [
+            'Tradicionalan uzgoj i obrada.',
+            'Ovdje se fokusiramo na čistoću, strukturu i slatkoću.',
+            'Kave koje djeluju smireno i uravnoteženo.',
+            'Slavlje terroira i iskrenosti u svakom gutljaju.',
+          ],
+        },
+        funky: {
+          name: 'Funky',
+          paragraphs: [
+            'Eksperimentalne i moderne obrade.',
+            'Znatiželjne, razigrane, smjele, izražajne i pune karaktera.',
+            'Otvaraju um novim teksturama i senzacijama, često voćnim, funky i pomalo odvažnim.',
+          ],
+        },
+        distinct: {
+          name: 'Distinct',
+          paragraphs: [
+            'Sve o dubini, kompleksnosti, strpljenju i povezanosti.',
+            'Ponekad je to iznimna berba, uzgajivač, sorta ili sve troje zajedno.',
+            'Za trenutke kad se želiš dublje povezati sa zanatom, tlom i pričom.',
+            'To je kava kao posvećenost.',
+          ],
+        },
+      },
     },
     about: {
-      heading: 'Kava s karakterom.',
+      heading: 'Kava s\u00a0karakterom.',
       body: 'Pažljivo birana zrna, promišljeno pripremljena kava i prostor u kojem je u redu zadržati se.',
     },
     story: {
-      eyebrow: 'Filozofija',
-      heading: 'Specialty coffee at the heart of the story',
-      lead: 'Svako zrno ima svoju priču, porijeklo i karakter — mi ga samo pokušavamo pripremiti na najbolji mogući način.',
+      heading: 'Roastery',
+      paragraphs: [
+        'Svaki tjedan radimo u svojoj pržionici. Stalno istražujemo, stalno kušamo i stalno tražimo načine kako završnu šalicu učiniti još boljom.',
+        'Redovito kušamo nove kave i često rotiramo ponudu. Volimo da stvari ostanu uzbudljive i zanimljive jer nas malo odvažnosti pali. Nadamo se da ćete nam se pridružiti.',
+        'Radimo isključivo sa sezonskim berbama i uvijek nabavljamo svježu zelenu kavu. Često dolazimo do rijetkih lotova, pa očekujte da će se brzo rasprodati čim ih pustimo u prodaju.',
+        'Drago nam je da ste s nama.',
+        'Hvala što čitate, istražujete i zabavljate se s nama.',
+      ],
       cta: 'Pročitaj našu filozofiju',
     },
     space: {
-      eyebrow: 'Ponuda',
-      headingLine1: 'More than coffee —',
-      headingLine2: 'a ritual of taste',
-      intro: 'Uz specialty kavu, u CHI-u se susreću matcha, hojicha, ceremonijalni kakao i prirodni napitci.',
+      heading: 'Ponuda',
+      paragraphs: [
+        'Uz pržionicu vodimo i dva coffee shopa, svaki sa svojim karakterom.',
+        'Naš glavni coffee shop je u Zagrebu, gdje predstavljamo i redovito rotiramo širok izbor svojih kava. Uz coffee bar i kuhinju fokusirani smo na doručak i brunch koji se slažu s našim kavama, a usput istražujemo svijet hrane, kolača i peciva.',
+        'Coffee shop u Trogiru otvoren je sezonski, u proljeće i ljeto, kada okus i duh CHI-ja svake godine donosimo na prekrasnu dalmatinsku obalu.',
+        'Naše kave možete pronaći i na raznim mjestima diljem Hrvatske i Europe jer surađujemo s mnogim prijateljima iz svijeta kave.',
+      ],
       imageAlt: 'CHI Coffee ponuda',
       locationsCta: 'Pogledajte naše lokacije',
-      offerings: [
-        {
-          label: 'Specialty kava',
-          text: 'Tjedna rotacija single-origin selekcija — espresso, filter, cold brew.',
-        },
-        {
-          label: 'Matcha & Hojicha',
-          text: 'Ceremonijalna matcha i hojicha japanskog podrijetla, pripremane s pažnjom.',
-        },
-        {
-          label: 'Kakao',
-          text: 'Single origin 100% kakao — El Salvador, Kostarika, Vijetnam, Filipini. Filter ili s mlijekom.',
-        },
-        {
-          label: 'Pastry & zalogaji',
-          text: 'Kroasani, cimetne rolice, baskijski cheesecake, focaccia sendviči i brunch.',
-        },
-      ],
     },
     nar: {
       subtitle: 'Concept Store',
@@ -87,18 +115,13 @@ export const translations = {
       body2: 'NAR i CHI zajedno čine prostor koji poziva na usporavanje, istraživanje i uživanje u predmetima koji imaju priču.',
     },
     visit: {
-      eyebrow: 'Posjeti nas',
       headingLine1: 'Pronađi nas',
       headingLine2: 'u Zagrebu i Trogiru.',
       addressLabel: 'Adresa',
-      hoursLabel: 'Radno vrijeme',
-      hoursZagreb: 'Svaki dan   8:00 – 22:00',
-      hoursTrogir: 'Svaki dan   8:00 – 21:00\nPonedjeljkom   8:00 – 18:00',
       contactLabel: 'Kontakt podaci',
       mapLink: 'Otvori u Google Mapsu ↗',
-    },
-    kontaktPage: {
-      heading: 'Lokacije',
+      directions: 'Kako do nas',
+      allLocations: 'Sve lokacije',
     },
     notFound: {
       heading: 'Stranica nije pronađena',
@@ -106,12 +129,6 @@ export const translations = {
       cta: 'Natrag na početnu',
     },
     webshop: {
-      intro: [
-        'Tri raspoloženja kave — naš način iskazivanja kako osjećamo, doživljavamo i dijelimo kavu.',
-        'To je oda pokretu i kulturi trećeg vala kave.',
-        'Sve naše kave nabavljamo transparentno i etično, uvijek najviše kvalitete, pržene s pažnjom i preciznošću, uz individualan pristup svakoj pojedinoj seriji.',
-        'Bez hijerarhije.\nSamo tvoje trenutno raspoloženje.',
-      ],
       sectionTitle: 'Trenutna rotacija',
       homeCta: 'Vidi više u shopu',
       // Keyed by Intl.PluralRules category
@@ -161,8 +178,6 @@ export const translations = {
       locationsLabel: 'Lokacije',
       visitTitle: 'Posjeti nas',
       legalLabel: 'Pravno',
-      hoursZagreb: 'Svaki dan 8–22',
-      hoursTrogir: 'Svaki dan 8–21\nPonedjeljkom 8–18',
       rights: 'Sva prava pridržana.',
     },
   },
@@ -171,7 +186,7 @@ export const translations = {
     nav: {
       home: 'Home',
       philosophy: 'Philosophy',
-      nar: 'NAR Store',
+      nar: 'NAR',
       kontakt: 'Locations',
       shop: 'Shop',
       openMenu: 'Open menu',
@@ -181,7 +196,6 @@ export const translations = {
       shopCta: 'Explore current rotation',
     },
     wholesale: {
-      eyebrow: 'Wholesale',
       heading: 'Let’s work together!',
       paragraphs: [
         'If you’re a specialty coffee shop looking for amazing coffees, or a restaurant that wants to elevate the coffee experience for your guests, talk to us — we can help.',
@@ -205,49 +219,78 @@ export const translations = {
       kicker: 'Our philosophy',
       title: 'Philosophy',
       motto: 'No compromise.',
+      aboutTitle: 'About CHI',
       lead: 'CHI is a modern coffee company born in Croatia.',
       paragraphs: [
         'Our approach is built on a no-compromise philosophy.',
-        'We value the bean, the farmer, and the craft as something deeply essential — a reflection of care, connection, and time.',
+        'We value the bean, the farmer, and the craft as something deeply essential, a reflection of care, connection, and time.',
         'From origin to roast to cup, we respect every link in the chain.',
       ],
-      closing: 'Our goal is simple — to deliver the highest quality coffee, transparently and consciously, every single time.',
+      closing: 'Our goal is simple: to deliver the highest quality coffee, transparently and consciously, every single time.',
+    },
+    moods: {
+      shopCta: 'View coffees',
+      title: 'CHI Moods: Classic, Funky and Distinct',
+      intro: [
+        'Three moods of coffee, our way of presenting how we feel, experience & share our coffee.',
+        'It’s an ode to the 3rd wave coffee movement and culture.',
+        'All our coffees are sourced transparently and ethically, always of the highest quality, roasted with care and precision, with an individual approach to every single lot.',
+      ],
+      closing: 'No hierarchy.\nOnly your current mood.',
+      items: {
+        classic: {
+          name: 'Classic',
+          paragraphs: [
+            'Traditional farming and processing.',
+            'Here we focus on clarity, structure and sweetness.',
+            'Coffees that feel calm and balanced.',
+            'A celebration of terroir and honesty in every sip.',
+          ],
+        },
+        funky: {
+          name: 'Funky',
+          paragraphs: [
+            'Experimental and modern processes.',
+            'Curious, playful, bold, expressive and full of character.',
+            'They open your mind to new textures and sensations, often fruity, funky and edgy.',
+          ],
+        },
+        distinct: {
+          name: 'Distinct',
+          paragraphs: [
+            'All about depth, complexity, patience and connection.',
+            'Sometimes an exceptional farmer, harvest, variety or all three combined.',
+            'When you feel the need to connect more deeply with the craft, the soil and the story.',
+            'It’s coffee as devotion.',
+          ],
+        },
+      },
     },
     about: {
       heading: 'Coffee with character.',
       body: 'Carefully selected beans, thoughtfully prepared coffee, and a space where it’s okay to stay a while.',
     },
     story: {
-      eyebrow: 'Philosophy',
-      heading: 'Specialty coffee at the heart of the story',
-      lead: 'Every bean has its own story, origin and character — we simply try to prepare it in the best possible way.',
+      heading: 'Roastery',
+      paragraphs: [
+        'We work in our roastery every week. Always scouting, always tasting, always looking for ways to improve that final cup.',
+        'We taste new coffees regularly and rotate our selection pretty often. We like to keep things exciting and interesting because a little edge turns us on. And we hope you’ll jump on board with us.',
+        'We work exclusively with seasonal crops and always source fresh green coffee. We often get our hands on rare lots, so expect them to sell out pretty quickly once we release them.',
+        'Happy to have you on board.',
+        'Thanks for reading, exploring and having fun with us.',
+      ],
       cta: 'Read our philosophy',
     },
     space: {
-      eyebrow: 'Offering',
-      headingLine1: 'More than coffee —',
-      headingLine2: 'a ritual of taste',
-      intro: 'Alongside specialty coffee, at CHI you’ll find matcha, hojicha, ceremonial cacao and natural drinks.',
+      heading: 'Offering',
+      paragraphs: [
+        'Alongside our roastery, we run two coffee shops, each with its own character.',
+        'Our flagship shop is in Zagreb, where we showcase and regularly rotate a wide selection of our coffees. With both a coffee bar and a kitchen, we focus on breakfast and brunch that complement our coffees, while exploring the world of food, cakes and pastries.',
+        'Our Trogir shop is a seasonal spring and summer destination, where we bring the taste and spirit of CHI to the beautiful Dalmatian coast every year.',
+        'You can also find our coffees in various places across Croatia and Europe, as we work with many of our coffee friends out there.',
+      ],
       imageAlt: 'CHI Coffee offering',
       locationsCta: 'Check out our locations',
-      offerings: [
-        {
-          label: 'Specialty coffee',
-          text: 'A weekly rotation of single-origin selections — espresso, filter, cold brew.',
-        },
-        {
-          label: 'Matcha & Hojicha',
-          text: 'Ceremonial matcha and hojicha of Japanese origin, prepared with care.',
-        },
-        {
-          label: 'Cacao',
-          text: 'Single origin 100% cacao — El Salvador, Costa Rica, Vietnam, Philippines. Filter or with milk.',
-        },
-        {
-          label: 'Pastry & bites',
-          text: 'Croissants, cinnamon rolls, Basque cheesecake, focaccia sandwiches and brunch.',
-        },
-      ],
     },
     nar: {
       subtitle: 'Concept Store',
@@ -255,18 +298,13 @@ export const translations = {
       body2: 'Together, NAR and CHI form a space that invites you to slow down, explore and enjoy objects that carry a story.',
     },
     visit: {
-      eyebrow: 'Visit us',
       headingLine1: 'Find us',
       headingLine2: 'in Zagreb & Trogir.',
       addressLabel: 'Address',
-      hoursLabel: 'Opening hours',
-      hoursZagreb: 'Every day   8:00 – 22:00',
-      hoursTrogir: 'Every day   8:00 – 21:00\nMondays   8:00 – 18:00',
       contactLabel: 'Contact',
       mapLink: 'Open in Google Maps ↗',
-    },
-    kontaktPage: {
-      heading: 'Locations',
+      directions: 'Get directions',
+      allLocations: 'All locations',
     },
     notFound: {
       heading: 'Page not found',
@@ -274,12 +312,6 @@ export const translations = {
       cta: 'Back to home',
     },
     webshop: {
-      intro: [
-        'Three moods of coffee — our way of presenting how we feel, experience, and share coffee.',
-        'It’s an ode to the third wave coffee movement and culture.',
-        'All our coffees are sourced transparently and ethically, always of the highest quality, roasted with care and precision, with an individual approach to every single lot.',
-        'No hierarchy.\nOnly your current mood.',
-      ],
       sectionTitle: 'Current rotation',
       homeCta: 'See more in the shop',
       // Keyed by Intl.PluralRules category
@@ -329,8 +361,6 @@ export const translations = {
       locationsLabel: 'Locations',
       visitTitle: 'Visit us',
       legalLabel: 'Legal',
-      hoursZagreb: 'Every day 8–22',
-      hoursTrogir: 'Every day 8–21\nMondays 8–18',
       rights: 'All rights reserved.',
     },
   },

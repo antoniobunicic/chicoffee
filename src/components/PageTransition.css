@@ -1,0 +1,60 @@
+/* Global on purpose: view transition pseudo-elements belong to the document.
+   data-page-move on <html> is set in PageTransition.jsx: up, or down on the way back home. */
+:root {
+  --page-shift: 10vh;
+}
+
+:root[data-page-move='down'] {
+  --page-shift: -10vh;
+}
+
+::view-transition {
+  background: var(--color-bg-dark); /* what the old page fades towards */
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: 0.75s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+::view-transition-old(root) {
+  animation-name: page-recede;
+}
+
+::view-transition-new(root) {
+  animation-name: page-uncover-up;
+}
+
+:root[data-page-move='down']::view-transition-new(root) {
+  animation-name: page-uncover-down;
+}
+
+/* The old page drifts away slowly and darkens */
+@keyframes page-recede {
+  to {
+    opacity: 0.45;
+    transform: translateY(calc(var(--page-shift) * -1));
+  }
+}
+
+/* The new one is uncovered over it, settling into place */
+@keyframes page-uncover-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(var(--page-shift));
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes page-uncover-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(var(--page-shift));
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

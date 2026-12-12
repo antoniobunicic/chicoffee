@@ -1,11 +1,13 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Plus, Check } from '@phosphor-icons/react'
+import DOMPurify from 'dompurify'
 import { fetchCollections } from '../shopify/queries'
 import { useCart } from '../context/CartContext'
 import { useLanguage } from '../context/LanguageContext'
-import coverImg from '../assets/images/webshop/moods.jpg'
-import stackedImg from '../assets/images/webshop/stacked.jpg'
+import { moodFromHandle, moodStyle } from '../data/moods'
+import coverImg from '../assets/images/webshop/moods.webp'
+import stackedImg from '../assets/images/webshop/stacked.webp'
 import styles from './Webshop.module.css'
 
 function formatPrice(price, lang) {
@@ -94,6 +96,24 @@ function ProductCard({ product, onAdd, cartLoading }) {
   )
 }
 
+// Large title under a thick line: in the box color for the three coffee moods, black for the rest.
+// Text comes from the Shopify collection, so it is edited there.
+function CollectionHeader({ collection }) {
+  const mood = moodFromHandle(collection.handle)
+
+  return (
+    <div className={styles.collectionHeader} style={mood ? moodStyle(mood) : undefined}>
+      <h2 className={styles.sectionTitle}>{collection.title}</h2>
+      {collection.descriptionHtml && (
+        <div
+          className={styles.collectionDesc}
+          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(collection.descriptionHtml) }}
+        />
+      )}
+    </div>
+  )
+}
+
 export default function Webshop() {
   const [collections, setCollections] = useState([])
   const [loading, setLoading] = useState(true)
@@ -115,11 +135,14 @@ export default function Webshop() {
     return () => { cancelled = true }
   }, [lang, reloadKey])
 
-  // /shop#<collection-handle> (e.g. from a product breadcrumb) jumps to that collection once it renders
+  // /shop#<collection-handle> (e.g. from a product breadcrumb) or /shop#<mood> (from the
+  // Philosophy page) jumps to that collection once it renders
   useEffect(() => {
     if (loading || !hash) return
-    document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'instant' })
-  }, [loading, hash])
+    const target = decodeURIComponent(hash.slice(1))
+    const id = collections.find((c) => c.handle === target || moodFromHandle(c.handle) === target)?.handle
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [loading, hash, collections])
 
   const sortedCollections = useMemo(
     () => collections.map((c) => ({ ...c, products: sortAvailableFirst(c.products) })),
@@ -166,7 +189,7 @@ export default function Webshop() {
           <div className={styles.introCol}>
             <h1 className={styles.shopTitle}>SHOP</h1>
             <div className={styles.intro}>
-              {t.webshop.intro.map((para, i) => (
+              {[...t.moods.intro, t.moods.closing].map((para, i) => (
                 <p key={i} className={i === 0 ? styles.introLead : styles.introPara}>{para}</p>
               ))}
             </div>
@@ -205,12 +228,7 @@ export default function Webshop() {
             {viewMode === 'categories' ? (
               sortedCollections.map((collection) => (
                 <div key={collection.id} id={collection.handle} className={styles.collection}>
-                  <div className={styles.collectionHeader}>
-                    <h2 className={styles.sectionTitle}>{collection.title}</h2>
-                    {collection.description && (
-                      <p className={styles.collectionDesc}>{collection.description}</p>
-                    )}
-                  </div>
+                  <CollectionHeader collection={collection} />
                   <div className={styles.products}>
                     {collection.products.map((product) => (
                       <ProductCard

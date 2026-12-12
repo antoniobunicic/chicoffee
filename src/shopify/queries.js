@@ -96,7 +96,7 @@ const COLLECTIONS_QUERY = gql`
         node {
           id
           title
-          description
+          descriptionHtml
           handle
           products(first: $productsPerCollection) {
             edges {
@@ -312,7 +312,7 @@ export async function fetchCollections(first = 10, productsPerCollection = 50, l
     .map(({ node }) => ({
       id: node.id,
       title: node.title,
-      description: node.description,
+      descriptionHtml: node.descriptionHtml,
       handle: node.handle,
       products: node.products.edges.map(({ node: p }) => mapProductNode(p)),
     }))

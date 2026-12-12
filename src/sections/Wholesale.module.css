@@ -5,27 +5,10 @@
 
 .inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2xl);
-  padding: var(--space-3xl) var(--space-2xl);
-}
-
-.textCol {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  max-width: 560px;
-}
-
-.eyebrow {
-  display: block;
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--color-brand);
-  margin-bottom: var(--space-md);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(2 * var(--page-margin)); /* right column starts where it does in Space above and VisitStrip below */
+  align-items: start;
+  padding: var(--space-3xl) var(--page-margin);
 }
 
 .heading {
@@ -34,15 +17,15 @@
   font-weight: 600;
   text-transform: uppercase;
   line-height: 1.15;
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
 }
 
 .paragraph {
   font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 300;
-  line-height: 1.8;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.7;
   color: var(--color-muted);
+  max-width: 58ch;
   margin-bottom: var(--space-sm);
 }
 
@@ -55,13 +38,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  justify-content: center;
-  max-width: 560px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(max(200px, 40%), 1fr)); /* two columns, one when narrow */
   gap: var(--space-md);
 }
 
@@ -73,9 +54,9 @@
 
 .label {
   font-family: var(--font-body);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
@@ -84,8 +65,7 @@
   width: 100%;
   padding: var(--space-xs) 0;
   font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 300;
+  font-size: 1rem;
   color: var(--color-text);
   background: transparent;
   border: none;
@@ -117,8 +97,8 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--color-text-light);
-  background-color: var(--color-brand);
-  border: 1px solid var(--color-brand);
+  background-color: var(--color-brand-ink);
+  border: 1px solid var(--color-brand-ink);
   border-radius: 0;
   cursor: pointer;
   transition: background-color 0.25s ease, opacity 0.25s ease;
@@ -131,7 +111,7 @@
 }
 
 .submit:hover {
-  background-color: color-mix(in srgb, var(--color-brand) 85%, black);
+  background-color: color-mix(in srgb, var(--color-brand-ink) 85%, black);
 }
 
 .submit:hover::after {
@@ -143,21 +123,19 @@
   cursor: default;
 }
 
-/* Out of the flow so the (usually empty) message doesn't throw off the
-   vertical centring against the text column. */
+/* Out of the flow so the (usually empty) message takes up no space */
 .status {
   position: absolute;
   top: calc(100% + var(--space-sm));
   left: 0;
   right: 0;
   font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 300;
+  font-size: 0.9rem;
   color: var(--color-text);
 }
 
 .error {
-  color: var(--color-brand);
+  color: var(--color-brand-ink);
 }
 
 .honeypot {
@@ -172,15 +150,11 @@
   .inner {
     grid-template-columns: 1fr;
     gap: var(--space-xl);
-    padding: var(--space-2xl) var(--space-md);
+    padding-block: var(--space-2xl);
   }
 }
 
 @media (max-width: 640px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
   .submit {
     align-self: stretch;
     justify-content: center;

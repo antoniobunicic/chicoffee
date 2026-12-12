@@ -20,7 +20,7 @@
   position: absolute;
   top: -4px;
   right: -6px;
-  background: var(--color-brand);
+  background: var(--color-brand-ink);
   color: #fff;
   font-family: var(--font-body);
   font-size: 0.6rem;

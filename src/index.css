@@ -1,104 +1,119 @@
 @font-face {
   font-family: 'Switzer';
-  src: url('./assets/fonts/Switzer/Switzer-Extralight.otf') format('opentype');
+  src: url('./assets/fonts/Switzer/Switzer-Extralight.woff2') format('woff2');
+  font-display: swap;
   font-weight: 200;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Switzer';
-  src: url('./assets/fonts/Switzer/Switzer-ExtralightItalic.otf') format('opentype');
+  src: url('./assets/fonts/Switzer/Switzer-ExtralightItalic.woff2') format('woff2');
+  font-display: swap;
   font-weight: 200;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Switzer';
-  src: url('./assets/fonts/Switzer/Switzer-Light.otf') format('opentype');
+  src: url('./assets/fonts/Switzer/Switzer-Light.woff2') format('woff2');
+  font-display: swap;
   font-weight: 300;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Switzer';
-  src: url('./assets/fonts/Switzer/Switzer-LightItalic.otf') format('opentype');
+  src: url('./assets/fonts/Switzer/Switzer-LightItalic.woff2') format('woff2');
+  font-display: swap;
   font-weight: 300;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Switzer';
-  src: url('./assets/fonts/Switzer/Switzer-Regular.otf') format('opentype');
+  src: url('./assets/fonts/Switzer/Switzer-Regular.woff2') format('woff2');
+  font-display: swap;
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Switzer';
-  src: url('./assets/fonts/Switzer/Switzer-Italic.otf') format('opentype');
+  src: url('./assets/fonts/Switzer/Switzer-Italic.woff2') format('woff2');
+  font-display: swap;
   font-weight: 400;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Switzer';
-  src: url('./assets/fonts/Switzer/Switzer-Medium.otf') format('opentype');
+  src: url('./assets/fonts/Switzer/Switzer-Medium.woff2') format('woff2');
+  font-display: swap;
   font-weight: 500;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Switzer';
-  src: url('./assets/fonts/Switzer/Switzer-MediumItalic.otf') format('opentype');
+  src: url('./assets/fonts/Switzer/Switzer-MediumItalic.woff2') format('woff2');
+  font-display: swap;
   font-weight: 500;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Switzer';
-  src: url('./assets/fonts/Switzer/Switzer-Semibold.otf') format('opentype');
+  src: url('./assets/fonts/Switzer/Switzer-Semibold.woff2') format('woff2');
+  font-display: swap;
   font-weight: 600;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Switzer';
-  src: url('./assets/fonts/Switzer/Switzer-SemiboldItalic.otf') format('opentype');
+  src: url('./assets/fonts/Switzer/Switzer-SemiboldItalic.woff2') format('woff2');
+  font-display: swap;
   font-weight: 600;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'Switzer';
-  src: url('./assets/fonts/Switzer/Switzer-Bold.otf') format('opentype');
+  src: url('./assets/fonts/Switzer/Switzer-Bold.woff2') format('woff2');
+  font-display: swap;
   font-weight: 700;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Switzer';
-  src: url('./assets/fonts/Switzer/Switzer-BoldItalic.otf') format('opentype');
+  src: url('./assets/fonts/Switzer/Switzer-BoldItalic.woff2') format('woff2');
+  font-display: swap;
   font-weight: 700;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'ABC Maxi Round';
-  src: url('./assets/fonts/ABC Maxi Round/ABCMaxiRound-Light-Trial.otf') format('opentype');
+  src: url('./assets/fonts/ABC Maxi Round/ABCMaxiRound-Light-Trial.woff2') format('woff2');
+  font-display: swap;
   font-weight: 300;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'ABC Maxi Round';
-  src: url('./assets/fonts/ABC Maxi Round/ABCMaxiRound-Regular-Trial.otf') format('opentype');
+  src: url('./assets/fonts/ABC Maxi Round/ABCMaxiRound-Regular-Trial.woff2') format('woff2');
+  font-display: swap;
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'ABC Maxi Round';
-  src: url('./assets/fonts/ABC Maxi Round/ABCMaxiRound-Bold-Trial.otf') format('opentype');
+  src: url('./assets/fonts/ABC Maxi Round/ABCMaxiRound-Bold-Trial.woff2') format('woff2');
+  font-display: swap;
   font-weight: 700;
   font-style: normal;
 }
@@ -110,17 +125,40 @@
 }
 
 :root {
+  /* Brand terracotta: surfaces, lines, large type (≥24px). Below that it falls
+     under WCAG AA (4.27:1 on --color-bg), so small text and buttons use -ink. */
   --color-brand: #B25C29;
+  --color-brand-ink: #9A4C1F;   /* 5.55:1 on --color-bg, 5.0:1 on tinted sections */
+  --color-brand-deep: #7E3D17;  /* tone-on-tone marks on --color-brand, brown logo on --color-beige */
   --color-bg: #F7F3EE;
   --color-bg-dark: #1A1714;
   --color-text: #1A1714;
   --color-text-light: #F7F3EE;
   --color-sand: #D6C9B6;
-  --color-muted: #8A6A4A;
+  --color-beige: #E6DBCB;         /* warm section surface, between --color-bg and --color-sand */
+  --color-muted: #6B5137;          /* secondary text on light: 6.65:1 */
+  --color-muted-on-dark: #A38E75;  /* secondary text on --color-bg-dark: 5.68:1 */
+
+  /* CHI Moods, matched to the coffee boxes. --color-text-light passes AA on all three. */
+  --mood-classic: #53687F;
+  --mood-funky: #B5391E;
+  --mood-distinct: #667050;
+  /* Pale washes of the same boxes in daylight, for dark text on top */
+  --mood-classic-soft: #CFD7DE;
+  --mood-funky-soft: #EDD2C5;
+  --mood-distinct-soft: #D8DACA;
 
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Switzer', system-ui, sans-serif;
+  /* Text sizes shared by the Philosophy page and its Moods section */
+  --text-subhead: clamp(1.6rem, 2.8vw, 2.5rem);
+  --text-lead: clamp(1.3rem, 1.75vw, 1.7rem);
+  --text-body: clamp(1rem, 1.2vw, 1.1rem);
+  --text-label: 0.72rem;
+
   --font-heading: 'ABC Maxi Round', system-ui, sans-serif;
+
+  --page-margin: 5rem; /* left and right edge of the content; smaller on phones, see below */
 
   /* Spacing scale — one source of truth, consistent rhythm.
      Adopt incrementally: padding/margin/gap: var(--space-md) etc. */
@@ -141,6 +179,12 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+@media (max-width: 900px) {
+  :root {
+    --page-margin: 2.5rem;
+  }
+}
+
 html {
   scroll-behavior: smooth;
   font-size: 18px;
@@ -152,6 +196,7 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   overflow-x: hidden;
+  overflow-x: clip; /* hidden would make body a scroll container and break position: sticky */
   max-width: 100%;
 }
 

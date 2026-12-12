@@ -1,36 +1,67 @@
+import { useRef } from 'react'
+import { animate } from 'framer-motion'
 import styles from './MenuMarquee.module.css'
+import latteArt from '../assets/images/menu/coffee.webp'
+import icedCoffee from '../assets/images/menu/iced-coffee-chi-cup.webp'
+import icedLatte from '../assets/images/menu/iced-latte-cocoa.webp'
+import boxClassic from '../assets/images/menu/coffee-box-colombia.webp'
+import boxFunky from '../assets/images/menu/coffee-box-indonesia.webp'
+import boxDistinct from '../assets/images/menu/coffee-box-peru.webp'
+import espressoCloseup from '../assets/images/marquee/espresso-closeup.webp'
+import espressoCup from '../assets/images/marquee/espresso-cup.webp'
+import filterServing from '../assets/images/marquee/filter-serving.webp'
+import pourOver from '../assets/images/marquee/pour-over.webp'
+import dripperDrops from '../assets/images/marquee/dripper-drops.webp'
 
-// All images from the menu folder, loaded automatically
-const modules = import.meta.glob('../assets/images/menu/*.{jpg,jpeg,png,webp}', {
-  eager: true,
-  import: 'default',
-})
-const entries = Object.entries(modules).sort(([a], [b]) => a.localeCompare(b))
+// Coffee only (no matcha, tea or food), in display order.
+const IMAGES = [
+  pourOver,
+  boxClassic,
+  espressoCloseup,
+  latteArt,
+  filterServing,
+  boxFunky,
+  icedCoffee,
+  dripperDrops,
+  boxDistinct,
+  espressoCup,
+  icedLatte,
+]
 
-// Coffee-box product shots read as a set, so spread them evenly among the
-// drink/food photos instead of letting them cluster together in the marquee.
-const isBox = ([path]) => /box/i.test(path)
-const boxes = entries.filter(isBox).map(([, url]) => url)
-const others = entries.filter((e) => !isBox(e)).map(([, url]) => url)
-
-const gap = Math.max(1, Math.floor(others.length / (boxes.length + 1)))
-const IMAGES = []
-let bi = 0
-others.forEach((url, i) => {
-  IMAGES.push(url)
-  if (bi < boxes.length && (i + 1) % gap === 0) IMAGES.push(boxes[bi++])
-})
-while (bi < boxes.length) IMAGES.push(boxes[bi++])
+// Share of the normal speed while the mouse is over the carousel
+const HOVER_SPEED = 0.4
 
 export default function MenuMarquee() {
+  const trackRef = useRef(null)
+  const speedChange = useRef(null)
+
+  // Eases the running CSS animation to a new speed; changing its duration would make it jump
+  const easeSpeedTo = (speed) => (event) => {
+    if (event.pointerType !== 'mouse') return
+    const scroll = trackRef.current.getAnimations()[0]
+    if (!scroll) return // none with reduced motion
+    speedChange.current?.stop()
+    speedChange.current = animate(scroll.playbackRate, speed, {
+      duration: 0.6,
+      ease: 'easeOut',
+      onUpdate: (rate) => {
+        scroll.playbackRate = rate
+      },
+    })
+  }
+
   // Duplicate the set so the track can loop seamlessly
   const loop = [...IMAGES, ...IMAGES]
 
   return (
-    <section className={styles.section}>
-      <div className={styles.track}>
+    <section
+      className={styles.section}
+      onPointerEnter={easeSpeedTo(HOVER_SPEED)}
+      onPointerLeave={easeSpeedTo(1)}
+    >
+      <div ref={trackRef} className={styles.track}>
         {loop.map((src, i) => (
-          <img key={i} src={src} alt="" className={styles.img} aria-hidden="true" />
+          <img key={i} src={src} alt="" className={styles.img} aria-hidden="true" loading="lazy" decoding="async" />
         ))}
       </div>
     </section>

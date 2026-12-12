@@ -39,7 +39,6 @@ export default function Wholesale() {
     <section id="wholesale" className={styles.wholesale}>
       <div className={styles.inner}>
         <div className={styles.textCol}>
-          <span className={styles.eyebrow}>{t.wholesale.eyebrow}</span>
           <h2 className={styles.heading}>{t.wholesale.heading}</h2>
           {t.wholesale.paragraphs.map((para, i) => (
             <p key={i} className={styles.paragraph}>{para}</p>

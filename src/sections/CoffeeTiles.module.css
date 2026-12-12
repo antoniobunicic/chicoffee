@@ -99,7 +99,7 @@
 }
 
 .cta:hover {
-  color: var(--color-brand);
+  color: var(--color-brand-ink);
 }
 
 .cta:hover::after {

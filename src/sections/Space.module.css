@@ -28,21 +28,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  /* Reserve room for one open description so hovering doesn't grow the section
-     (and push the footer). The content is centred, so it just sits with a little
-     breathing room when everything is collapsed. */
-  min-height: 820px;
-}
-
-.eyebrow {
-  display: block;
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--color-brand);
-  margin-bottom: var(--space-md);
+  min-height: 720px;
 }
 
 .heading {
@@ -55,22 +41,13 @@
   margin-bottom: var(--space-md);
 }
 
-.heading em {
-  font-style: italic;
-}
-
-.intro {
+.para {
   font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 300;
-  line-height: 1.8;
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.7;
   color: var(--color-muted);
-  margin-bottom: var(--space-lg);
-}
-
-.offerings {
-  display: flex;
-  flex-direction: column;
+  max-width: 58ch;
+  margin-bottom: var(--space-sm);
 }
 
 .locationsCta {
@@ -98,94 +75,11 @@
 }
 
 .locationsCta:hover {
-  color: var(--color-brand);
+  color: var(--color-brand-ink);
 }
 
 .locationsCta:hover::after {
   transform: translateX(4px);
-}
-
-.offering {
-  position: relative;
-  padding: var(--space-md) 0;
-  border-top: 1px solid var(--color-sand);
-  cursor: pointer;
-}
-
-.offering:last-child {
-  border-bottom: 1px solid var(--color-sand);
-}
-
-.offeringHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.offeringLabel {
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-text);
-  margin: 0;
-  transition: color 0.2s ease;
-}
-
-/* Tap affordance — only on touch devices (no hover) */
-.offeringArrow {
-  display: none;
-  flex-shrink: 0;
-  color: var(--color-brand);
-  transition: transform 0.3s ease;
-}
-
-@media (hover: none) {
-  .offeringArrow {
-    display: block;
-  }
-}
-
-.offering.open .offeringArrow {
-  transform: rotate(180deg);
-}
-
-/* Description collapses to nothing; expands on hover / tap */
-.offeringTextWrap {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
-}
-
-.offeringText {
-  overflow: hidden;
-  min-height: 0;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 300;
-  line-height: 1.7;
-  color: var(--color-muted);
-}
-
-.offering.open .offeringTextWrap {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  margin-top: 0.5rem;
-}
-
-@media (hover: hover) {
-  .offering:hover .offeringLabel {
-    color: var(--color-brand);
-  }
-
-  .offering:hover .offeringTextWrap {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    margin-top: 0.5rem;
-  }
 }
 
 @media (max-width: 900px) {

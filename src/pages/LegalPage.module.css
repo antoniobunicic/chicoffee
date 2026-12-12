@@ -103,7 +103,7 @@
 
 .para a,
 .list a {
-  color: var(--color-brand);
+  color: var(--color-brand-ink);
   text-decoration: underline;
   text-underline-offset: 2px;
   word-break: break-word;
@@ -135,7 +135,7 @@
 }
 
 .relatedLink:hover {
-  color: var(--color-brand);
+  color: var(--color-brand-ink);
 }
 
 @media (max-width: 768px) {

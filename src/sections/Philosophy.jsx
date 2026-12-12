@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
+import Moods from './Moods'
 import styles from './Philosophy.module.css'
 import { useLanguage } from '../context/LanguageContext'
-import coverImg from '../assets/images/philosophy/pour-over-brewing.jpg'
-import espressoImg from '../assets/images/philosophy/espresso-extraction.jpg'
-import coffeeImg from '../assets/images/coffee.jpg'
-import drippersImg from '../assets/images/philosophy/pour-over-drippers.jpg'
-import shopImg from '../assets/images/coffee-boxes-table.jpg'
+import coverImg from '../assets/images/philosophy/pour-over-brewing.webp'
+import craftImg from '../assets/images/philosophy/espresso-extraction.webp'
+import drippersImg from '../assets/images/philosophy/pour-over-drippers.webp'
+import shopImg from '../assets/images/coffee-boxes-table.webp'
 import locationsImg from '../assets/images/hero.webp'
 
 function ArrowIcon() {
@@ -18,7 +18,7 @@ function ArrowIcon() {
 
 export default function Philosophy() {
   const { t } = useLanguage()
-  const paras = t.philosophy.paragraphs
+  const [approach, ...details] = t.philosophy.paragraphs
 
   const tiles = [
     { to: '/shop', img: shopImg, eyebrow: t.nav.shop, label: t.hero.shopCta },
@@ -27,39 +27,36 @@ export default function Philosophy() {
 
   return (
     <>
-      <div className={styles.hero}>
+      <header className={styles.hero}>
         <img src={coverImg} alt="" className={styles.heroBg} />
         <div className={styles.heroOverlay} />
         <div className={styles.heroContent}>
-          <p className={styles.heroKicker}>{t.philosophy.kicker}</p>
-          <h1 className={styles.heroTitle}>{t.philosophy.motto}</h1>
+          <p className={styles.kicker}>{t.philosophy.kicker}</p>
+          <h1 className={styles.title}>{t.philosophy.motto}</h1>
         </div>
-      </div>
+      </header>
 
-      <section className={styles.body}>
-        <p className={styles.intro}>{t.philosophy.lead}</p>
-        {paras[0] && <p className={styles.lead}>{paras[0]}</p>}
-
-        <div className={styles.imageBreak}>
-          <img src={espressoImg} alt="" className={styles.breakImg} />
+      <section className={styles.about} aria-label={t.philosophy.aboutTitle}>
+        <div className={styles.opening}>
+          <p className={styles.lead}>{t.philosophy.lead}</p>
+          <p className={styles.approach}>{approach}</p>
         </div>
 
-        {paras[1] && <p className={styles.para}>{paras[1]}</p>}
-
-        <div className={styles.imageBreak}>
-          <img src={coffeeImg} alt="" className={styles.breakImg} />
+        <div className={styles.craft}>
+          <img src={craftImg} alt="" className={styles.craftImg} loading="lazy" decoding="async" />
+          <div className={styles.craftText}>
+            {details.map((para) => (
+              <p key={para}>{para}</p>
+            ))}
+          </div>
         </div>
 
-        {paras[2] && <p className={styles.para}>{paras[2]}</p>}
-
-        <div className={`${styles.imageBreak} ${styles.imageBreakLast}`}>
-          <img src={drippersImg} alt="" className={styles.breakImg} />
-        </div>
+        <img src={drippersImg} alt="" width="2560" height="1707" className={styles.wideImg} loading="lazy" decoding="async" />
       </section>
 
-      <section className={styles.promise}>
-        <p className={styles.promiseText}>{t.philosophy.closing}</p>
-      </section>
+      <Moods />
+
+      <p className={styles.statement}>{t.philosophy.closing}</p>
 
       <nav className={styles.tiles} aria-label={t.philosophy.kicker}>
         {tiles.map(({ to, img, eyebrow, label }) => (

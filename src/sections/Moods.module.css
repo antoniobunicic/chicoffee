@@ -1,0 +1,202 @@
+.moods {
+  background: var(--color-bg);
+}
+
+/* Same 12-column grid and type scale as the rest of the Philosophy page, whose
+   section above already provides the space on top */
+.intro {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  padding: 0 var(--page-margin) 9rem;
+}
+
+.title {
+  grid-column: 1 / -1;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: var(--text-lead);
+  line-height: 1.3;
+  color: var(--color-brand-ink);
+  text-wrap: balance;
+}
+
+.lead {
+  grid-column: 1 / -1;
+  margin: 2rem 0 5rem;
+  max-width: 24ch;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: clamp(min(2.2rem, 10.2vw), 5.6vw, 5.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.introText {
+  grid-column: 7 / 12;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
+.closing {
+  margin-top: 1rem;
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+/* One panel per mood: the actual box on a pale wash of its own color */
+.panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 5rem clamp(1.5rem, 3vw, 3.5rem) 2.5rem;
+  background: var(--mood-soft);
+}
+
+.box {
+  position: relative;
+  width: min(68%, 320px);
+  margin-bottom: 3rem;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The shadow comes from a plain rectangle hidden behind the box. A drop-shadow
+   filter on the image itself can leave a visible frame around it in Safari. */
+.box::before {
+  content: '';
+  position: absolute;
+  inset: 14% 4% 3.5%;
+  box-shadow:
+    0 4px 8px rgba(26, 23, 20, 0.16),
+    0 20px 36px rgba(26, 23, 20, 0.24);
+}
+
+.boxImg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.panelTitle {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: var(--text-subhead);
+  line-height: 1.1;
+  color: var(--mood);
+  margin-bottom: 1.25rem;
+}
+
+.panelText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 32ch;
+  margin-bottom: 2.25rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+/* Same look as the line under the hero logo. Shows on hover; touch screens
+   have no hover, so there it is always visible. Must stay unpositioned: its ::after
+   stretches over the whole panel. */
+.panelLink {
+  display: inline-flex;
+  margin-top: auto; /* level across the three panels */
+  align-items: center;
+  gap: var(--space-2xs);
+  padding-bottom: var(--space-2xs);
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.panelLink::before {
+  content: '→';
+  order: 1;
+  font-size: 0.95rem;
+  transition: transform 0.25s ease;
+}
+
+.panelLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: hover) {
+  .panelLink {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .panel:hover .panelLink,
+  .panelLink:focus-visible {
+    opacity: 1;
+  }
+
+  .panel:hover .panelLink::before {
+    transform: translateX(4px);
+  }
+
+  .panel:hover .box {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel:hover .box {
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .intro {
+    column-gap: 0.5rem;
+    padding-bottom: 5rem;
+  }
+
+  .lead {
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  .introText {
+    grid-column: 1 / -1;
+  }
+
+  .panels {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 3.5rem 1.5rem;
+  }
+
+  .box {
+    width: min(58%, 260px);
+    margin-bottom: 2.25rem;
+  }
+}

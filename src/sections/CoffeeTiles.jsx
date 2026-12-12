@@ -71,7 +71,7 @@ export default function CoffeeTiles() {
             : products.map((product) => (
                 <Link key={product.id} to={`/shop/${product.handle}`} className={styles.tile}>
                   {product.image ? (
-                    <img src={product.image.url} alt={product.image.altText || product.title} className={styles.img} />
+                    <img src={product.image.url} alt={product.image.altText || product.title} className={styles.img} loading="lazy" decoding="async" />
                   ) : (
                     <div className={styles.imgPlaceholder} />
                   )}

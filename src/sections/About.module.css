@@ -1,85 +1,84 @@
 .about {
   position: relative;
   overflow: hidden;
-  background-color: var(--color-bg);
-  min-height: 55vh;
+  min-height: 65vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--space-3xl) var(--space-lg);
+  background: var(--color-beige);
 }
 
+/* Translucent, so the dark text on top stays readable where it crosses the letters */
 .bgLogo {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(380px, 58vw, 820px);
-  color: var(--color-brand);
-  opacity: 0.06;
+  inset: 0;
+  margin: auto;
+  width: min(62vw, 1120px);
+  height: fit-content;
+  color: var(--color-brand-deep);
   pointer-events: none;
-  z-index: 0;
 }
 
-.textCol {
+.logoSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+  fill-opacity: 0.3;
+}
+
+.text {
   position: relative;
-  z-index: 1;
   max-width: 760px;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.eyebrow {
-  display: block;
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--color-brand);
-  margin-bottom: var(--space-md);
 }
 
 .heading {
   font-family: var(--font-heading);
-  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
   font-weight: 600;
   text-transform: uppercase;
-  line-height: 1.15;
+  line-height: 1.1;
   color: var(--color-text);
-  margin-bottom: var(--space-lg);
-}
-
-.heading em {
-  font-style: italic;
-  font-weight: 300;
+  margin-bottom: var(--space-md);
 }
 
 .body {
   font-family: var(--font-body);
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
-  font-weight: 300;
-  line-height: 1.7;
-  color: var(--color-muted);
-  margin-bottom: var(--space-md);
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-text);
+  text-wrap: balance;
 }
 
-.quote {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-style: italic;
-  font-weight: 300;
-  line-height: 1.6;
-  color: var(--color-brand);
-  margin-top: 1rem;
-  padding-left: 1.25rem;
-  border-left: 2px solid var(--color-brand);
-}
-
+/* Too narrow for the logo to work as a backdrop: it stands on its own under the text */
 @media (max-width: 900px) {
   .about {
-    padding: var(--space-xl) var(--space-lg);
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xl);
+    padding: var(--space-2xl) var(--space-lg); /* same left edge as Roastery below */
+  }
+
+  .bgLogo {
+    position: static;
+    order: 1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .logoSvg {
+    fill-opacity: 0.42; /* smaller and thinner here, so the desktop shade would look paler */
+  }
+
+  .text {
+    text-align: left;
+  }
+
+  .heading {
+    font-size: clamp(1.4rem, 8.4vw, 3.2rem); /* keeps the longer line in one piece on small phones */
   }
 }
