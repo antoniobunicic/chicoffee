@@ -17,6 +17,7 @@ export default function About() {
       <div className={styles.text}>
         <h2 className={styles.heading}>{t.about.heading}</h2>
         <p className={styles.body}>{t.about.body}</p>
+        <p className={styles.tagline}>{t.about.tagline}</p>
       </div>
     </section>
   )
